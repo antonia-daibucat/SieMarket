@@ -1,10 +1,35 @@
-﻿@page
+﻿
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "SieMarket Test Results";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Test</h1>
+
+    <div class="mt-4">
+        <h3>Top Spender: <span class="badge bg-success">@Model.TopSpender</span></h3>
+    </div>
+
+    <hr />
+
+    <h4>Popular Products Analysis:</h4>
+    <table class="table table-striped w-50 mx-auto">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Total Quantity Sold</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.PopularProducts)
+            {
+                <tr>
+                    <td>@item.Key</td>
+                    <td>@item.Value</td>
+                </tr>
+            }
+        </tbody>
+    </table>
 </div>
